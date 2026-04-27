@@ -1,146 +1,163 @@
-# Task 1
-nums = list(map(int, input().strip('[]').split(',')))
-first = float('-inf')
-second = float('-inf')
-for x in nums:
-    if x > first:
-        if first != float('-inf') and x != first:
-            second = first
-        first = x
-    elif first > x > second:
-        second = x
-if second == float('-inf'):
-    print("No second largest")
-else:
-    print(second)
+# ==============================
+# 1. analyze_number(n)
+# ==============================
 
-# Task 2
-L = [1, 2, 3, 4, 5]
-print([L[-1]] + L[:-1])
-
-# Task 3
-nums = list(map(int, input().strip('[]').split(',')))
-evens = []
-odds = []
-for x in nums:
-    if x % 2 == 0:
-        evens.append(x)
+def analyze_number(n):
+    if n % 2 == 0:
+        parity = "Even"
     else:
-        odds.append(x)
-print(evens)
-print(odds)
+        parity = "Odd"
 
-# Task 4
-L = [[1, 2], [3, 4], [5]]
-flat = []
-for sub in L:
-    for x in sub:
-        flat.append(x)
-print(flat)
+    if n > 0:
+        sign = "Positive"
+    elif n < 0:
+        sign = "Negative"
+    else:
+        sign = "Zero"
 
-# Task 5
-t = (1, 2, 2, 3, 2, 4)
-count = 0
-for x in t:
-    if x == 2:
-        count += 1
-print(count)
+    square = n ** 2
 
-# Task 6
-t = (1, 2, 3)
-lst = []
-for x in t:
-    lst.append(x)
-lst.append(4)
-t = ()
-for x in lst:
-    t += (x,)
-print(t)
+    return parity, sign, square
 
-# Task 7
-t = (10, 20, 30)
-a = t[0]
-b = t[1]
-c = t[2]
-print(a, b, c)
 
-# Task 8
-t = ((1, 5), (2, 3), (7, 1))
-best = t[0]
-for x in t:
-    if x[0] + x[1] > best[0] + best[1]:
-        best = x
-print(best)
+# ==============================
+# 2. find_max(*numbers)
+# ==============================
 
-# Task 9
-nums = list(map(int, input().split()))
-unique = []
-for x in nums:
-    if x not in unique:
-        unique.append(x)
-print(unique)
+def find_max(*numbers):
+    if not numbers:
+        return None
+    return max(numbers)
 
-# Task 10
-A = {1, 2}
-B = {1, 2, 3, 4}
-is_subset = True
-for x in A:
-    if x not in B:
-        is_subset = False
-        break
-print(is_subset)
 
-# Task 11
-A = {1, 2, 3}
-B = {3, 4, 5}
-result = set()
-for x in A:
-    if x not in B:
-        result.add(x)
-for x in B:
-    if x not in A:
-        result.add(x)
-print(result)
+# ==============================
+# 3. Map + Filter + Lambda
+# ==============================
 
-# Task 12
-s = "programming"
-unique = []
-for ch in s:
-    if ch not in unique:
-        unique.append(ch)
-print("".join(unique))
+nums = [5, 12, 7, 18, 20]
 
-# Task 13
-L = [2, 7, 11, 15]
-target = 9
-found = None
-for i in range(len(L)):
-    for j in range(i + 1, len(L)):
-        if L[i] + L[j] == target:
-            found = (L[i], L[j])
-            break
-    if found:
-        break
-print(found)
+filtered_squared = list(
+    map(lambda x: x ** 2,
+        filter(lambda x: x > 10, nums))
+)
 
-# Task 14
-L = [1, 2, 2, 3, 4, 4, 5]
-result = []
-for x in L:
-    count = 0
-    for y in L:
-        if x == y:
-            count += 1
-    if count == 1:
-        result.append(x)
-print(result)
 
-# Task 15
-L1 = [1, 2, 3, 4]
-L2 = [2, 3, 5]
-L3 = [2, 3, 6]
-common = []
-for x in L1:
-    if x in L2 and x in L3:
-        common.append(x)
-print(common)
+# ==============================
+# 4. Custom Sorting with Lambda
+# ==============================
+
+students = [("Ali", 85), ("Dina", 92), ("Mira", 78)]
+
+sorted_students = sorted(
+    students,
+    key=lambda x: x[1],
+    reverse=True
+)
+
+
+# ==============================
+# 5. Movie Class
+# ==============================
+
+class Movie:
+    def __init__(self, title, rating):
+        self.title = title
+        self.rating = rating
+
+    def is_recommended(self):
+        return self.rating >= 8
+
+    def display_info(self):
+        print("Title:", self.title)
+        print("Rating:", self.rating)
+        print("Recommended:", self.is_recommended())
+
+
+# ==============================
+# 6. Inventory Item
+# ==============================
+
+class Item:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def total_value(self):
+        return self.price * self.quantity
+
+    def restock(self, amount):
+        self.quantity += amount
+
+    def sell(self, amount):
+        if amount > self.quantity:
+            print("Not enough quantity available.")
+        else:
+            self.quantity -= amount
+            print(amount, self.name, "sold.")
+
+
+# ==============================
+# 7. Playlist Manager
+# ==============================
+
+class Song:
+    def __init__(self, title, duration):
+        self.title = title
+        self.duration = duration
+
+
+class Playlist:
+    def __init__(self):
+        self.songs = []
+
+    def add_song(self, song):
+        self.songs.append(song)
+
+    def total_duration(self):
+        return sum(song.duration for song in self.songs)
+
+    def longest_song(self):
+        return max(self.songs, key=lambda song: song.duration)
+
+    def show_playlist(self):
+        for song in self.songs:
+            print(song.title, "-", song.duration, "min")
+
+        longest = self.longest_song()
+        print("Longest song:", longest.title, "-", longest.duration, "min")
+
+
+# ==============================
+# TESTING ALL TASKS
+# ==============================
+
+print(analyze_number(4))
+print(find_max(3, 7, 2, 10))
+print(filtered_squared)
+print(sorted_students)
+
+print("\n--- Movie ---")
+movie1 = Movie("Inception", 9)
+movie1.display_info()
+
+print("\n--- Item ---")
+item1 = Item("Laptop", 500, 3)
+print("Total value:", item1.total_value())
+item1.sell(2)
+item1.sell(5)
+item1.restock(4)
+print("Quantity:", item1.quantity)
+
+print("\n--- Playlist ---")
+song1 = Song("Song A", 3)
+song2 = Song("Song B", 5)
+song3 = Song("Song C", 4)
+
+playlist = Playlist()
+playlist.add_song(song1)
+playlist.add_song(song2)
+playlist.add_song(song3)
+
+playlist.show_playlist()
+print("Total duration:", playlist.total_duration(), "min")
