@@ -1,163 +1,185 @@
-# ==============================
-# 1. analyze_number(n)
-# ==============================
+class Animal:
+    def __init__(self, name):
+        self.name = name
 
-def analyze_number(n):
-    if n % 2 == 0:
-        parity = "Even"
-    else:
-        parity = "Odd"
-
-    if n > 0:
-        sign = "Positive"
-    elif n < 0:
-        sign = "Negative"
-    else:
-        sign = "Zero"
-
-    square = n ** 2
-
-    return parity, sign, square
+    def speak(self):
+        return "Animal makes a sound"
 
 
-# ==============================
-# 2. find_max(*numbers)
-# ==============================
-
-def find_max(*numbers):
-    if not numbers:
-        return None
-    return max(numbers)
+class Dog(Animal):
+    def speak(self):
+        return "Dog barks"
 
 
-# ==============================
-# 3. Map + Filter + Lambda
-# ==============================
+animal = Animal("Generic")
+dog = Dog("Buddy")
 
-nums = [5, 12, 7, 18, 20]
+print(animal.speak())
+print(dog.speak())
 
-filtered_squared = list(
-    map(lambda x: x ** 2,
-        filter(lambda x: x > 10, nums))
-)
-
-
-# ==============================
-# 4. Custom Sorting with Lambda
-# ==============================
-
-students = [("Ali", 85), ("Dina", 92), ("Mira", 78)]
-
-sorted_students = sorted(
-    students,
-    key=lambda x: x[1],
-    reverse=True
-)
+#====================================================================================
+print("Task2==========================================================================\n")
+class Flyable:
+    def fly(self):
+        print("Duck can fly")
 
 
-# ==============================
-# 5. Movie Class
-# ==============================
+class Swimmable:
+    def swim(self):
+        print("Duck can swim")
 
-class Movie:
-    def __init__(self, title, rating):
-        self.title = title
-        self.rating = rating
 
-    def is_recommended(self):
-        return self.rating >= 8
+class Duck(Flyable, Swimmable):
+    pass
+
+
+duck = Duck()
+duck.fly()
+duck.swim()
+
+#============================================================================================
+print("Task3==================================================================================\n")
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+
+class Student(Person):
+    def __init__(self, name, age, major):
+        super().__init__(name, age)
+        self.major = major
 
     def display_info(self):
-        print("Title:", self.title)
-        print("Rating:", self.rating)
-        print("Recommended:", self.is_recommended())
+        print(f"Name: {self.name}")
+        print(f"Age: {self.age}")
+        print(f"Major: {self.major}")
 
 
-# ==============================
-# 6. Inventory Item
-# ==============================
+student = Student("Alice", 20, "Computer Science")
+student.display_info()
+#============================================================================================
+print("Task4==================================================================================\n")
+class Engine:
+    def __init__(self, horsepower):
+        self.horsepower = horsepower
 
-class Item:
-    def __init__(self, name, price, quantity):
+    def show_engine(self):
+        print(f"Engine power: {self.horsepower} HP")
+
+
+class Car:
+    def __init__(self, brand, engine):
+        self.brand = brand
+        self.engine = engine
+
+    def show_car(self):
+        print(f"{self.brand} has engine power: {self.engine.horsepower} HP")
+
+
+engine = Engine(300)
+car = Car("BMW", engine)
+
+car.show_car()
+#============================================================================================
+print("Task5==================================================================================\n")
+class Shape:
+    def area(self):
+        return 0
+
+
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius * self.radius
+
+
+rectangle = Rectangle(4, 5)
+circle = Circle(5)
+
+print(f"Rectangle area: {rectangle.area()}")
+print(f"Circle area: {circle.area()}")
+#============================================================================================
+print("Task6==================================================================================\n")
+class Person:
+    def __init__(self, name):
         self.name = name
-        self.price = price
-        self.quantity = quantity
 
-    def total_value(self):
-        return self.price * self.quantity
-
-    def restock(self, amount):
-        self.quantity += amount
-
-    def sell(self, amount):
-        if amount > self.quantity:
-            print("Not enough quantity available.")
-        else:
-            self.quantity -= amount
-            print(amount, self.name, "sold.")
+    def get_role(self):
+        return "Person"
 
 
-# ==============================
-# 7. Playlist Manager
-# ==============================
-
-class Song:
-    def __init__(self, title, duration):
-        self.title = title
-        self.duration = duration
+class Teacher(Person):
+    def get_role(self):
+        return "Teacher"
 
 
-class Playlist:
+class Student(Person):
+    def get_role(self):
+        return "Student"
+
+
+class School:
     def __init__(self):
-        self.songs = []
+        self.people = []
 
-    def add_song(self, song):
-        self.songs.append(song)
+    def add_person(self, person):
+        self.people.append(person)
 
-    def total_duration(self):
-        return sum(song.duration for song in self.songs)
-
-    def longest_song(self):
-        return max(self.songs, key=lambda song: song.duration)
-
-    def show_playlist(self):
-        for song in self.songs:
-            print(song.title, "-", song.duration, "min")
-
-        longest = self.longest_song()
-        print("Longest song:", longest.title, "-", longest.duration, "min")
+    def show_people(self):
+        for person in self.people:
+            print(f"{person.name} is a {person.get_role()}")
 
 
-# ==============================
-# TESTING ALL TASKS
-# ==============================
+school = School()
+school.add_person(Teacher("Alice"))
+school.add_person(Student("Bob"))
 
-print(analyze_number(4))
-print(find_max(3, 7, 2, 10))
-print(filtered_squared)
-print(sorted_students)
+school.show_people()
+#============================================================================================
+print("Task7==================================================================================\n")
+import math_tools
 
-print("\n--- Movie ---")
-movie1 = Movie("Inception", 9)
-movie1.display_info()
+#============================================================================================
+print("Task8==================================================================================\n")
+from math_tools import square, cube
 
-print("\n--- Item ---")
-item1 = Item("Laptop", 500, 3)
-print("Total value:", item1.total_value())
-item1.sell(2)
-item1.sell(5)
-item1.restock(4)
-print("Quantity:", item1.quantity)
+print("Square:", square(5))
+print("Cube:", cube(5))
+#============================================================================================
+print("Task9==================================================================================\n")
+from math import sqrt, factorial
 
-print("\n--- Playlist ---")
-song1 = Song("Song A", 3)
-song2 = Song("Song B", 5)
-song3 = Song("Song C", 4)
+num = int(input("Enter number: "))
 
-playlist = Playlist()
-playlist.add_song(song1)
-playlist.add_song(song2)
-playlist.add_song(song3)
+print(f"Square root: {sqrt(num):.3f}")
+print(f"Factorial: {factorial(num)}")
+#============================================================================================
+print("Task10==================================================================================\n")
+import random as rnd
+print("Random integer:", rnd.randint(1, 100))
+#============================================================================================
+print("Task11==================================================================================\n")
+import greetings
+import calculator
+#============================================================================================
+print("Task12==================================================================================\n")
+import re
 
-playlist.show_playlist()
-print("Total duration:", playlist.total_duration(), "min")
+def is_valid_email(email):
+    pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+    return re.match(pattern, email) is not None
+
+print(is_valid_email("test@gmail.com"))   # True
+print(is_valid_email("hello@com"))        # False
